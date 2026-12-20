@@ -1,9 +1,9 @@
-// 法國小鎮貓咪商店街 Version 1.10.8 快取（build-github-pages.mjs 產生，勿手改）
+// 法國小鎮貓咪商店街 Version 1.10.10 快取（build-github-pages.mjs 產生，勿手改）
 // index 走 network-first：有新版立刻拿到，離線時用快取開遊戲。
 // 帶 hash 的程式/圖素/css chunk 走 cache-first：重開不用重新下載，
 // 程式更新時圖素 chunk hash 不變、快取直接沿用。
-const CACHE = "cat-street-v1.10.8-uazybj";
-const PRECACHE = ["./","./index.html","./assets/app-7xmxtm7e.css","./assets/app-2t7pfk6y.js","./assets/images-5k4fgegf.js"];
+const CACHE = "cat-street-v1.10.10-1pfa6zo";
+const PRECACHE = ["./","./index.html","./assets/app-7xmxtm7e.css","./assets/app-4wmsj138.js","./assets/images-0cwqtv2q.js"];
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()),
@@ -23,6 +23,11 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.searchParams.has("update-check")) {
+    // 新版檢查：永遠走網路、不寫快取，頁面開著也能查到新版
+    event.respondWith(fetch(req));
+    return;
+  }
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
