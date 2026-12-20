@@ -1,20 +1,33 @@
 <!doctype html>
-<!-- 法國小鎮貓咪商店街 Version 1.10.7（GitHub Pages 靜態版，存檔在瀏覽器 localStorage） -->
+<!-- 法國小鎮貓咪商店街 Version 1.10.8（GitHub Pages 靜態版，存檔在瀏覽器 localStorage） -->
 <html lang="zh-Hant-TW">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#f7ecd4" />
-    <meta name="version" content="1.10.7" />
+    <meta name="version" content="1.10.8" />
     <meta name="description" content="擲骰逛法國小鎮商店街：買空地蓋店、同區房子自動長大、炒街區股票、翻 99 種機會事件集彩虹魚，集齊四隻魚回銀行領薪水。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%90%B1%3C%2Ftext%3E%3C%2Fsvg%3E" />
     <title>法國小鎮貓咪商店街</title>
-    <link rel="stylesheet" href="./assets/app-cvb60g0p.css" />
-    <script type="module" src="./assets/app-agb659wb.js"></script>
+    <!-- 標題字體：head 平行載入＋display=swap，不用 CSS @import 串行擋首屏 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap" />
+    <link rel="stylesheet" href="./assets/app-7xmxtm7e.css" />
+    <!-- 圖素 chunk 跟程式 chunk 平行下載（modulepreload），static-main 動態載入後註冊 -->
+    <link rel="modulepreload" href="./assets/images-5k4fgegf.js" />
+    <script>window.__CAT_STREET_IMAGES__ = "./assets/images-5k4fgegf.js";</script>
+    <script type="module" src="./assets/app-2t7pfk6y.js"></script>
   </head>
-  <body>
-    <div data-cat-street-root=""></div>
+  <body style="background:#f7ecd4">
+    <div data-cat-street-root="">
+      <!-- 載入提示：React 掛載後自動取代，不白屏 -->
+      <div style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#8a7663;font-family:'PingFang TC','Microsoft JhengHei',system-ui,sans-serif">
+        <div style="font-size:44px" aria-hidden="true">🐱</div>
+        <div style="font-size:15px;font-weight:700">法國小鎮貓咪商店街載入中…</div>
+      </div>
+    </div>
     <noscript>這個遊戲需要開啟 JavaScript 才能玩喔 🐱</noscript>
   </body>
 </html>
