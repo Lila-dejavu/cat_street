@@ -1,9 +1,9 @@
-// 法國小鎮貓咪商店街 Version 1.10.11 快取（build-github-pages.mjs 產生，勿手改）
+// 法國小鎮貓咪商店街 Version 1.10.12 快取（build-github-pages.mjs 產生，勿手改）
 // index 走 network-first：有新版立刻拿到，離線時用快取開遊戲。
 // 帶 hash 的程式/圖素/css chunk 走 cache-first：重開不用重新下載，
 // 程式更新時圖素 chunk hash 不變、快取直接沿用。
-const CACHE = "cat-street-v1.10.11-1kwsrbi";
-const PRECACHE = ["./","./index.html","./assets/app-7xmxtm7e.css","./assets/app-gpz2gw7z.js","./assets/images-5k4fgegf.js"];
+const CACHE = "cat-street-v1.10.12-rufak8";
+const PRECACHE = ["./","./index.html","./assets/app-7xmxtm7e.css","./assets/app-j9yh16fd.js","./assets/images-0cwqtv2q.js"];
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()),
